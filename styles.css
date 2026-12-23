@@ -1,0 +1,141 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    background: whitesmoke;
+    color: black;
+    padding: 24px;
+}
+
+h1{
+    max-width: 1200px;
+    margin: 0 auto 24px;
+    color: steelblue;
+    font-size: 1.5rem;
+}
+main{
+    display: flex;
+    align-items: start;
+    gap: 24px;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+#form{
+    flex: 1;
+    min-width: 0;
+}
+fieldset{
+    background: white;
+    min-width: 0;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid black;
+}
+label{
+    display: block;
+    margin-top: 8px;
+}
+form br{
+    display: none;
+}
+input,textarea,select{
+    display: block;
+    width: 100%;
+    padding: 4px;
+}
+button{
+    margin-top: 8px;
+    padding:4px;
+}
+
+#Preview{
+    flex: 1;
+    position: sticky;
+    top: 24px;
+    min-height: 700px;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    background: white;
+    padding: 48px;
+    font-family: var(--font, Georgia, serif);
+}
+
+#Preview h2{
+    font-size: 2rem;
+    color: black;
+    text-align: center;
+}
+
+#Preview h2 + p{
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+#Preview h3{
+    margin: 24px 0 8px;
+    border-bottom: 2px solid var(--accent,steelblue);
+    color:var(--accent,steelblue);
+    text-align: start;
+    font-size: 1.1rem;
+}
+
+#Preview h4{
+    margin: 8px 0;
+}
+
+#Preview.modern h2,
+#Preview.modern h2 + p{
+    text-align: left;
+}
+
+#Preview.modern h3{
+    border-bottom: 0;
+    border-left: 4px solid var(--accent,steelblue);
+    padding-left: 8px;
+    text-transform: uppercase;
+}
+
+
+@media (max-width: 800px){
+    body{
+        padding: 14px;
+    }
+    main{
+        flex-direction: column;
+        align-items: stretch;
+    }
+    #form, #Preview{
+        flex:none;
+    }
+    #Preview{
+        position: static;
+        min-height: 400px;
+        padding: 24px;
+    }
+}
+
+@media print {
+    body{
+        background: white;
+        padding: 0;
+    }
+    h1,#form,#resetBtn{
+        display: none;
+    }
+    main{
+        display: block;
+    }
+    #Preview{
+        position:static;
+        padding: 0;
+        min-height: 0;
+        overflow: visible;
+    }
+}
+
+@page{
+    size: A4;
+    margin: 15mm;
+}

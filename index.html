@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <h1>Resume Builder</h1>
+    <main>
+    <form id="form">
+        <fieldset>
+            <button type="button" data-template="classic">Classic</button>
+            <button type="button" data-template="modern">Modern</button>
+            <label for="accent">Accent<input type="color" name="accent" id="accent" value="#4682B4"></label>
+            <label for="font">Font
+            <select id="font">
+                <option value="Georgia, serif">Georgia</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+            </select>
+
+        </fieldset>
+        <fieldset>
+            <legend>Personal Details</legend>
+            <label for="name">Name:<input type="text" id="name" name="name" size="50"></label>
+            <br>
+            <label for="email">Email:<input type="text" id="email" name="email" size="50"></label>
+            <br>
+            <label for="phone">Phone:<input type="text" id="phone" name="phone" size="50"></label>
+            <br>
+            <label for="address">Address:<input type="text" id="address" name="address" size="50"></label>
+        </fieldset>
+
+        <fieldset id="education">
+            <legend>Education</legend>
+            <button type="button" data-add="education">Add Education</button>
+        </fieldset>
+
+        <fieldset id="skills-section">
+            <legend>Skills</legend>
+            <label for="skills">Separate with commas<input type="text" id="skills" name="skills" size="50"></label>
+        </fieldset>
+
+        <fieldset id="projects">
+            <legend>Projects</legend>
+            <button type="button" data-add="project">Add Project</button>
+        </fieldset>
+        <fieldset id="experience">
+            <legend>Experience</legend>
+            <button type="button" data-add="experience">Add Experience</button>
+        </fieldset>
+        <button type="button" id="resetBtn">RESET</button>
+    </form>
+    <article id="Preview" class="classic"></article>
+    </main>
+</body>
+</html>
