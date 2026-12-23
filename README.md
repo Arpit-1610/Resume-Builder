@@ -2,7 +2,7 @@
 
 A web app where you fill in a form and see your resume update live beside it. Built with HTML, CSS and JavaScript only.
 
-**Live site:** add your link here
+**Live site:** https://arpit-1610.github.io/Resume-Builder/
 
 ## Features
 
