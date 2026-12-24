@@ -8,6 +8,7 @@ const sections = {
     experience: ["Role", "Company", "Duration", "Description"]
 };
 
+//Creating new entries and updating the form 
 function updateForm(e) {
     const button = e.target.closest('[data-add]');
     const section = button?.dataset.add;
@@ -19,11 +20,10 @@ function updateForm(e) {
             const label = document.createElement('label');
             label.textContent = field + ': ';
             const input = document.createElement(field === "Description" ? 'textarea' : 'input');
-            if (field !== "Description") input.type = 'text';
+            if (field !== "Description") input.type = 'text'; 
             input.name = field.toLowerCase();
             label.appendChild(input);
             div.appendChild(label);
-            div.appendChild(document.createElement('br'));
         });
         const removeButton = document.createElement('button');
         removeButton.textContent = 'Remove';
@@ -37,6 +37,7 @@ function updateForm(e) {
     }
 }
 
+//Updating the preview
 function putElement(tag, text) {
     const element = document.createElement(tag);
     element.textContent = text;
@@ -49,7 +50,7 @@ function value(id) {
 
 function updatePreview() {
     preview.replaceChildren();
-    putElement('h2', value('name') || 'Name');
+    putElement('h2',value('name'));
     putElement('p', [value('email'), value('phone'), value('address')].filter(Boolean).join(' | '));
     const skills = value('skills');
     if (skills) {
@@ -74,6 +75,7 @@ function updatePreview() {
 
 form.addEventListener('input', updatePreview);
 
+//Updating the template
 const template = document.querySelectorAll('[data-template]');
 template.forEach(button =>
     button.addEventListener('click', () => {
@@ -82,6 +84,7 @@ template.forEach(button =>
     )
 )
 
+//Updating the accent and font
 document.querySelector('#accent').addEventListener('input', e => {
     preview.style.setProperty('--accent', e.target.value)
 })
@@ -89,6 +92,7 @@ document.querySelector('#font').addEventListener('change', e => {
     preview.style.setProperty('--font', e.target.value);
 });
 
+//Using LocalStorage to store and save data
 const storageKey = 'resumeData';
 const fieldIds = ['name', 'email', 'phone', 'address', 'skills'];
 

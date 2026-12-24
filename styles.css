@@ -22,6 +22,7 @@ main{
     margin: 0 auto;
     max-width: 1200px;
 }
+/* CSS for the form */
 #form{
     flex: 1;
     min-width: 0;
@@ -37,9 +38,6 @@ label{
     display: block;
     margin-top: 8px;
 }
-form br{
-    display: none;
-}
 input,textarea,select{
     display: block;
     width: 100%;
@@ -49,12 +47,13 @@ button{
     margin-top: 8px;
     padding:4px;
 }
-
+/* CSS for the Preview */
 #Preview{
     flex: 1;
     position: sticky;
     top: 24px;
     min-height: 700px;
+    max-height: 1200px;
     overflow-y: auto;
     overflow-wrap: anywhere;
     background: white;
@@ -85,6 +84,7 @@ button{
     margin: 8px 0;
 }
 
+/* CSS for the modern template */
 #Preview.modern h2,
 #Preview.modern h2 + p{
     text-align: left;
@@ -97,7 +97,7 @@ button{
     text-transform: uppercase;
 }
 
-
+/* For mobile */
 @media (max-width: 800px){
     body{
         padding: 14px;
@@ -116,6 +116,7 @@ button{
     }
 }
 
+/* To print the resume on a A4 sheet */
 @media print {
     body{
         background: white;
